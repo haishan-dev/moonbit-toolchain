@@ -1,0 +1,80 @@
+{
+  "name": "@haishan-dev/moonbit-toolchain",
+  "version": "0.0.1",
+  "description": "Install the MoonBit toolchain from npm and run moon / moonc without a separate MoonBit installation",
+  "keywords": [
+    "moonbit",
+    "moon",
+    "moonc",
+    "toolchain",
+    "compiler",
+    "wasm"
+  ],
+  "license": "Apache-2.0",
+  "author": "haishan-dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haishan-dev/moonbit-toolchain.git"
+  },
+  "homepage": "https://github.com/haishan-dev/moonbit-toolchain#readme",
+  "bugs": {
+    "url": "https://github.com/haishan-dev/moonbit-toolchain/issues"
+  },
+  "type": "commonjs",
+  "main": "dist/lib/install.js",
+  "bin": {
+    "moon": "dist/bin/moon.js",
+    "moonx": "dist/bin/moonx.js",
+    "moonc": "dist/bin/moonc.js",
+    "moonc-prove": "dist/bin/moonc-prove.js",
+    "moonrun": "dist/bin/moonrun.js",
+    "moonfmt": "dist/bin/moonfmt.js",
+    "moondoc": "dist/bin/moondoc.js",
+    "mooninfo": "dist/bin/mooninfo.js",
+    "moon-cram": "dist/bin/moon-cram.js",
+    "moon-ide": "dist/bin/moon-ide.js",
+    "moon-lsp": "dist/bin/moon-lsp.js",
+    "moon-wasm-opt": "dist/bin/moon-wasm-opt.js",
+    "moon_cove_report": "dist/bin/moon_cove_report.js",
+    "moon-tool": "dist/bin/moon-tool.js"
+  },
+  "files": [
+    "dist",
+    "scripts",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "oxlint src scripts",
+    "fmt": "oxfmt --write src scripts",
+    "fmt:check": "oxfmt --check src scripts",
+    "check": "npm run typecheck && npm run lint && npm run fmt:check",
+    "prepublishOnly": "npm run check",
+    "prepare": "node scripts/prepare.js",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "moonbit": {
+    "defaultChannel": "latest",
+    "testedToolchain": {
+      "moon": "0.1.20261126",
+      "moonc": "v1.0.0-rc1+3c0520448",
+      "moonrun": "0.1.20261126"
+    }
+  },
+  "dependencies": {
+    "tar": "^7.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "7.1.1-rc"
+  }
+}

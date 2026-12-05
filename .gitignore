@@ -1,0 +1,9 @@
+node_modules/
+dist/
+_build/
+*.tgz
+.DS_Store
+npm-debug.log*
+.trae/
+
+.openidea

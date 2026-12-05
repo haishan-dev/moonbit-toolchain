@@ -1,0 +1,14 @@
+{
+  "name": "moonbit-npm-example",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "moon build",
+    "check": "moon check",
+    "test": "moon test",
+    "run": "moon run cmd/main"
+  },
+  "devDependencies": {
+    "@haishan-dev/moonbit-toolchain": "file:../.."
+  }
+}
